@@ -1,0 +1,31 @@
+VisionPsy2-EvalKit
+Copyright 2026 Tether Data, S.A. de C.V.
+
+This product includes software developed by the VLMEvalKit Authors
+(https://github.com/open-compass/VLMEvalKit), licensed under the Apache License 2.0.
+Copyright 2023 VLMEvalKit Authors.
+
+The `vlmeval/` package is a modified copy of VLMEvalKit. Changes:
+- Removed every model adapter, API client and benchmark not used by the VisionPsy2 model cards,
+  and the original command-line tools (run.py, vlmutil).
+- vlmeval/api/gpt.py: reduced to a generic OpenAI-compatible client (endpoint list, chat template
+  kwargs) used for the evaluated model and for the judge.
+- vlmeval/dataset/utils/judge_util.py: the judge is a configurable OpenAI-compatible endpoint
+  (default Qwen/Qwen3.6-27B-FP8).
+- vlmeval/vlm/visionpsy2_hf.py: new in-process transformers backend (the model is loaded and run by
+  the qvac-visionpsy2 inference repo).
+- vp2eval/: launcher (visionpsy2-eval); model servers are started with the qvac-visionpsy2 serve.sh
+  scripts.
+- vlmeval/inference.py: simplified inference loop.
+- vlmeval/dataset/babyvision.py, vlmeval/dataset/mmiu.py: new benchmarks, built from the
+  authors' releases.
+- vlmeval/dataset/image_mcq.py: MUIRBench prompt with labelled images (MUIRBench_LABELED_COT),
+  MME-RealWorld loader fixes.
+- vlmeval/dataset/image_vqa.py, vlmeval/dataset/utils/llm_judge_vqa.py: LLM-judge rescoring of
+  OCR / document VQA benchmarks.
+- vlmeval/dataset/utils/multiple_choice.py: BLINK judge prompt without the misleading example.
+- vlmeval/dataset/utils/ccocr_evaluator/doc_parsing_evaluator.py: whitespace normalization keeps
+  HTML tag attributes; tolerant colspan/rowspan parsing.
+- vlmeval/dataset/utils/Ocrbench_v2/, vlmeval/dataset/OmniDocBench/, vlmeval/dataset/mmifeval.py:
+  crash fixes; judge failures raise instead of falling back to exact matching.
+- vlmeval/smp/file.py: md5-checked download fallback for mirrors with expired TLS certificates.
