@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visionpsy2-evalkit"
+version = "0.1.0"
+description = "Benchmark evaluation of the VisionPsy2 models (trimmed VLMEvalKit fork)"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+# Installed next to vLLM (vllm-inference/.venv of qvac-visionpsy2), which provides torch and
+# transformers. Scoring libraries are pinned to the versions the model-card scores were measured with.
+dependencies = [
+    "torch",
+    "transformers",
+    "torchvision",
+    "accelerate==1.14.0",
+    "numpy",
+    "pillow",
+    "regex",
+    "requests",
+    "tqdm",
+    "huggingface-hub",
+    "packaging",
+    "python-dotenv",
+    "tabulate",
+    "apted==1.0.3",
+    "beautifulsoup4==4.15.0",
+    "datasets==5.0.0",
+    "distance==0.1.3",
+    "editdistance==0.8.1",
+    "evaluate==0.4.6",
+    "func-timeout==4.3.5",
+    "ipdb==0.13.13",
+    "jieba==0.42.1",
+    "json-repair==0.61.5",
+    "levenshtein==0.27.3",
+    "lxml==6.1.1",
+    "matplotlib==3.10.9",
+    "nltk==3.10.0",
+    "openpyxl==3.1.5",
+    "pandas==2.3.3",
+    "polygon3==3.0.9.1",
+    "pylatexenc==2.10",
+    "scipy==1.15.3",
+    "sty==1.0.6",
+    "validators==0.35.0",
+    "xlsxwriter==3.2.9",
+    "zss==1.2.0",
+]
+
+[project.scripts]
+visionpsy2-eval = "vp2eval.run:main"
+
+[tool.setuptools.packages.find]
+include = ["vlmeval*", "vp2eval*"]
+
+[tool.setuptools.package-data]
+vp2eval = ["judge/*.jinja"]
